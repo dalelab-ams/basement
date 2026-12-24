@@ -106,10 +106,8 @@ index = f'''<div class="intro" aria-hidden="true">{B}</div>
     <p class="tag label">The era of intimate nights · House &amp; Disco</p>
     <a class="btn" href="#events">Tickets{ARROW}</a>
   </div>
-  <p class="scroll label">Leidseplein 19</p>
   <a class="next label" href="#events">Next up<b></b></a>
 </section>
-<div class="ticker" aria-hidden="true"><div>{tick}{tick}</div></div>
 
 <section class="sec cream" id="events">
   <div class="headrow">
