@@ -14,9 +14,7 @@ addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
 
 // Hero video: wide cut on desktop, tall cut on phones
 const video = $('.hero video'), poster = $('.hero .poster');
-const tall = matchMedia('(max-aspect-ratio: 4/5)').matches;
-if (poster) poster.src = tall ? 'img/hero-tall.jpg' : 'img/hero-wide.jpg';
-if (video && !calm) { video.src = tall ? 'video/hero-tall.mp4' : 'video/hero-wide.mp4'; video.play().catch(() => {}); }
+if (video && !calm) { video.src = 'video/hero-tall.mp4'; video.play().catch(() => {}); }
 
 // Headlines rise line by line
 $$('.split').forEach(h => {
@@ -55,7 +53,12 @@ if (form) form.addEventListener('submit', async e => {
 });
 
 // ----- scroll-linked motion: one loop for everything -----
-const heroIn = $('.hero .in'), heroMedia = $$('.hero video,.hero .poster');
+const heroIn = $('.hero .in'), spin = $('.logo3d .spin'), logo = $('.logo3d');
+let turn = 0, turnTo = 0;
+if (logo && !calm) {
+  logo.addEventListener('click', () => turnTo += 360);
+  setInterval(() => { if (!document.hidden && scrollY < innerHeight * .5) turnTo += 180; }, 6000);
+}
 const tick = $('.ticker div'), portal = $('.portal'), star = $('.portal .star'), starImg = $('.portal .star img');
 const rows = $$('.portal .row'), portalIn = $('.portal .in'), pars = $$('[data-par]');
 let lastY = scrollY, vel = 0, tx = 0, mx = 0, my = 0;
@@ -73,7 +76,8 @@ const frame = () => {
 
   if (heroIn && y < vh * 1.2) {
     const p = y / vh;
-    heroMedia.forEach(m => m.style.transform = `scale(${1.04 + p * .16}) translateY(${p * 6}%)`);
+    turn += (turnTo - turn) * .06;
+    spin.style.transform = `rotateY(${turn + y * .35 + mx * 34}deg) rotateX(${my * -22}deg) scale(${1 + p * .25})`;
     heroIn.style.translate = `${mx * -10}px ${y * .28 + my * -8}px`;
     heroIn.style.opacity = 1 - clamp(p * 1.5);
   }

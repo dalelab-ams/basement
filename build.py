@@ -98,10 +98,15 @@ tick = "".join(f"<span>{t}</span>" for t in ["The era of intimate nights","House
 index = f'''<div class="intro" aria-hidden="true">{B}</div>
 <main id="top">
 <section class="hero">
-  <img class="poster" src="img/hero-wide.jpg" alt="" aria-hidden="true">
-  <video muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="in">
-    {B}
+    <button class="logo3d" aria-label="Spin the Basement logo">
+      <span class="spin">
+        <span class="bvid"><img class="poster" src="img/hero-tall.jpg" alt=""><video muted loop playsinline preload="none"></video></span>
+        <svg class="edge" viewBox="284 161 808 828" aria-hidden="true"><path d="M284 161H833A201.5 201.5 0 0 1 843 564C700 560 630 455 621 250H620C612 480 530 566 284 571ZM284 574C530 574 610 640 617.5 885H618.5C626 650 720 575 875 574A207.5 207.5 0 0 1 885 989H284Z"/></svg>
+        <svg class="starspin" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-50C4-16 16-4 50 0 16 4 4 16 0 50-4 16-16 4-50 0-16-4-4-16 0-50Z"/></svg>
+      </span>
+    </button>
     <h1><img class="word" src="img/wordmark.webp" alt="Basement Amsterdam" width="1788" height="167"></h1>
     <p class="tag label">The era of intimate nights · House &amp; Disco</p>
     <a class="btn" href="#events">Tickets{ARROW}</a>
