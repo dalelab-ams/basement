@@ -251,5 +251,11 @@ footer{padding:clamp(48px,7vw,88px) var(--pad) 28px;border-top:1px solid var(--l
   @keyframes flipin{from{opacity:0;transform:rotateY(-400deg) scale(.25)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){.beams i,.starspin{animation:none}}
-.bvid{background:linear-gradient(160deg,#c3161f,#7d0c12)}
-.bvid video,.bvid .poster{mix-blend-mode:screen;filter:brightness(1.9) contrast(1.05)}
+.hero>video,.hero>.poster{opacity:.55}
+.bvid{background:radial-gradient(circle at var(--sx,50%) 30%,#fff,var(--bone) 45%,#e2d6c4);overflow:hidden}
+.bvid::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%);transform:translateX(-70%);animation:sheen 4.5s var(--ease) infinite}
+@keyframes sheen{0%,55%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+.edge{stroke:none;fill:none;filter:none}
+.logo3d .spin{filter:drop-shadow(0 20px 60px rgba(210,26,36,.55))}
+.starspin{fill:var(--red-hot);width:24%;margin:-12% 0 0 -12%;filter:drop-shadow(0 0 14px rgba(210,26,36,.8))}
+@media(prefers-reduced-motion:reduce){.bvid::after{animation:none;display:none}}

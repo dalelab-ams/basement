@@ -14,7 +14,9 @@ addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
 
 // Hero video: wide cut on desktop, tall cut on phones
 const video = $('.hero video'), poster = $('.hero .poster');
-if (video && !calm) { video.src = 'video/hero-tall.mp4'; video.play().catch(() => {}); }
+const tall = matchMedia('(max-aspect-ratio: 4/5)').matches;
+if (poster) poster.src = tall ? 'img/hero-tall.jpg' : 'img/hero-wide.jpg';
+if (video && !calm) { video.src = tall ? 'video/hero-tall.mp4' : 'video/hero-wide.mp4'; video.play().catch(() => {}); }
 
 // Headlines rise line by line
 $$('.split').forEach(h => {
@@ -57,7 +59,6 @@ const heroIn = $('.hero .in'), spin = $('.logo3d .spin'), logo = $('.logo3d');
 let turn = 0, turnTo = 0;
 if (logo && !calm) {
   logo.addEventListener('click', () => turnTo += 360);
-  setInterval(() => { if (!document.hidden && scrollY < innerHeight * .5) turnTo += 180; }, 6000);
 }
 const tick = $('.ticker div'), portal = $('.portal'), star = $('.portal .star'), starImg = $('.portal .star img');
 const rows = $$('.portal .row'), portalIn = $('.portal .in'), pars = $$('[data-par]');
@@ -77,7 +78,8 @@ const frame = () => {
   if (heroIn && y < vh * 1.2) {
     const p = y / vh;
     turn += (turnTo - turn) * .06;
-    spin.style.transform = `rotateY(${turn + y * .35 + mx * 34}deg) rotateX(${my * -22}deg) scale(${1 + p * .25})`;
+    spin.style.transform = `rotateY(${turn + mx * 26}deg) rotateX(${my * -18}deg) scale(${1 + p * .3})`;
+    spin.style.setProperty('--sx', `${50 + mx * 90}%`);
     heroIn.style.translate = `${mx * -10}px ${y * .28 + my * -8}px`;
     heroIn.style.opacity = 1 - clamp(p * 1.5);
   }
